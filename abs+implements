@@ -1,0 +1,59 @@
+abstract class student{
+  String name;
+  student(this.name);
+
+  homework(){
+
+}
+exam(){
+
+}
+
+}
+class teacher extends student{
+  String name;
+  teacher(this.name) : super(name);
+
+  @override
+ homework(){
+    print("$name is not complete his homework");
+  }
+
+}
+class person implements student{
+  String name;
+  person (this.name);
+
+  @override
+homework(){
+    print("Home work is ready");
+}
+
+@override
+exam(){
+    print("Exam is coming soon");
+}
+
+}
+main (){
+
+  student toufik = teacher("Toufik");
+  print(toufik.name);
+  toufik.homework();
+   person hassan = person("Hassan");
+   hassan.homework();
+   hassan.exam();
+
+   student sifat = teacher("Sifat");
+  print( sifat.name);
+  student jojo = person("JOJO");
+  print(jojo.name);
+
+   print(hassan.runtimeType);
+   print(toufik.runtimeType);
+
+   print(hassan is teacher);
+   print(toufik is teacher);
+
+
+}
